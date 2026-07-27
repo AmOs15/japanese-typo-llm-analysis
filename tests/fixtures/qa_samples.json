@@ -1,0 +1,32 @@
+[
+  {
+    "source": "jcommonsenseqa",
+    "question": "日本で一番高い山は何ですか？",
+    "context": "",
+    "answer": "富士山"
+  },
+  {
+    "source": "jcommonsenseqa",
+    "question": "東京都の首都機能はどこにありますか？",
+    "context": "",
+    "answer": "新宿区"
+  },
+  {
+    "source": "jcommonsenseqa",
+    "question": "桜の花が咲く季節はいつですか？",
+    "context": "",
+    "answer": "春"
+  },
+  {
+    "source": "jsquad",
+    "question": "太陽系で最も大きな惑星は何ですか？",
+    "context": "太陽系には8つの惑星があり、木星が最も大きい。",
+    "answer": "木星"
+  },
+  {
+    "source": "jsquad",
+    "question": "光合成に必要なものは何ですか？",
+    "context": "植物は光合成により、光エネルギーと二酸化炭素と水から酸素とグルコースを生成する。",
+    "answer": "光エネルギーと二酸化炭素と水"
+  }
+]

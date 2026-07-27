@@ -1,0 +1,15 @@
+experiment_name: smoke_test
+seed: 42
+
+corruption:
+  types:
+    - deletion
+    - substitution
+  error_rate: 0.05
+
+model:
+  name: "line-corporation/line-distilbert-base-japanese"
+  batch_size: 8
+
+output:
+  artifacts_dir: "artifacts"

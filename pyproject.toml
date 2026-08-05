@@ -89,5 +89,7 @@ module = [
     "statsmodels.*",
     "sentencepiece",
     "sentencepiece.*",
+    "pyarrow",
+    "pyarrow.*",
 ]
 ignore_missing_imports = true

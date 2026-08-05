@@ -1,5 +1,7 @@
 """Tests for ExampleRecord, VariantRecord, and stable ID."""
 
+import pytest
+
 from jp_typo_llm.schemas.examples import ExampleRecord
 from jp_typo_llm.schemas.variants import VariantRecord
 from jp_typo_llm.utils.hashing import stable_id
@@ -20,18 +22,76 @@ def test_stable_id_differs() -> None:
 
 def test_example_record_auto_id() -> None:
     ex = ExampleRecord(
-        source="test",
+        dataset="test",
+        split="validation",
         question="何ですか？",
-        answer="答え",
+        choices=["答え", "違う"],
+        answer_index=0,
     )
     assert len(ex.example_id) == 12
     # Same content -> same ID
     ex2 = ExampleRecord(
-        source="test",
+        dataset="test",
+        split="validation",
         question="何ですか？",
-        answer="答え",
+        choices=["答え", "違う"],
+        answer_index=0,
     )
     assert ex.example_id == ex2.example_id
+
+
+def test_example_record_answer_text_choices() -> None:
+    ex = ExampleRecord(
+        dataset="test",
+        question="何？",
+        choices=["A", "B", "C"],
+        answer_index=1,
+    )
+    assert ex.answer_text == "B"
+
+
+def test_example_record_answer_text_extractive() -> None:
+    ex = ExampleRecord(
+        dataset="test",
+        question="何？",
+        context="文脈です。",
+        answers=["文脈"],
+        answer_spans=[(0, 2)],
+    )
+    assert ex.answer_text == "文脈"
+
+
+def test_example_record_answer_text_empty() -> None:
+    ex = ExampleRecord(dataset="test", question="何？")
+    assert ex.answer_text == ""
+
+
+def test_different_choices_different_id() -> None:
+    ex1 = ExampleRecord(dataset="t", question="Q?", choices=["A", "B"], answer_index=0)
+    ex2 = ExampleRecord(dataset="t", question="Q?", choices=["C", "D"], answer_index=0)
+    assert ex1.example_id != ex2.example_id
+
+
+def test_different_answer_index_different_id() -> None:
+    ex1 = ExampleRecord(dataset="t", question="Q?", choices=["A", "B"], answer_index=0)
+    ex2 = ExampleRecord(dataset="t", question="Q?", choices=["A", "B"], answer_index=1)
+    assert ex1.example_id != ex2.example_id
+
+
+def test_different_context_different_id() -> None:
+    ex1 = ExampleRecord(dataset="t", question="Q?", context="ctx1", answers=["a"])
+    ex2 = ExampleRecord(dataset="t", question="Q?", context="ctx2", answers=["a"])
+    assert ex1.example_id != ex2.example_id
+
+
+def test_answer_index_out_of_range_raises() -> None:
+    with pytest.raises(ValueError, match=r"answer_index .* out of range"):
+        ExampleRecord(dataset="t", question="Q?", choices=["A", "B"], answer_index=5)
+
+
+def test_answer_index_negative_raises() -> None:
+    with pytest.raises(ValueError, match=r"answer_index .* out of range"):
+        ExampleRecord(dataset="t", question="Q?", choices=["A"], answer_index=-1)
 
 
 def test_variant_record_auto_id() -> None:

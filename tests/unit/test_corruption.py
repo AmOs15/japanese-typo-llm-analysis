@@ -15,7 +15,7 @@ FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "qa_samples.jso
 
 def _load_examples() -> list[ExampleRecord]:
     data = json.loads(FIXTURES.read_text(encoding="utf-8"))
-    return [ExampleRecord(**d) for d in data]
+    return [ExampleRecord.model_validate(d) for d in data]
 
 
 def test_deletion_basic() -> None:

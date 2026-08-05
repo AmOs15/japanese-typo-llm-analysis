@@ -1,32 +1,39 @@
 [
   {
-    "source": "jcommonsenseqa",
+    "dataset": "jcommonsenseqa",
+    "split": "validation",
     "question": "日本で一番高い山は何ですか？",
-    "context": "",
-    "answer": "富士山"
+    "choices": ["富士山", "阿蘇山", "高尾山", "筑波山", "大山"],
+    "answer_index": 0
   },
   {
-    "source": "jcommonsenseqa",
+    "dataset": "jcommonsenseqa",
+    "split": "validation",
     "question": "東京都の首都機能はどこにありますか？",
-    "context": "",
-    "answer": "新宿区"
+    "choices": ["新宿区", "渋谷区", "千代田区", "港区", "中央区"],
+    "answer_index": 0
   },
   {
-    "source": "jcommonsenseqa",
+    "dataset": "jcommonsenseqa",
+    "split": "validation",
     "question": "桜の花が咲く季節はいつですか？",
-    "context": "",
-    "answer": "春"
+    "choices": ["春", "夏", "秋", "冬", "梅雨"],
+    "answer_index": 0
   },
   {
-    "source": "jsquad",
+    "dataset": "jsquad",
+    "split": "validation",
     "question": "太陽系で最も大きな惑星は何ですか？",
     "context": "太陽系には8つの惑星があり、木星が最も大きい。",
-    "answer": "木星"
+    "answers": ["木星"],
+    "answer_spans": [[14, 16]]
   },
   {
-    "source": "jsquad",
+    "dataset": "jsquad",
+    "split": "validation",
     "question": "光合成に必要なものは何ですか？",
     "context": "植物は光合成により、光エネルギーと二酸化炭素と水から酸素とグルコースを生成する。",
-    "answer": "光エネルギーと二酸化炭素と水"
+    "answers": ["光エネルギーと二酸化炭素と水"],
+    "answer_spans": [[10, 24]]
   }
 ]

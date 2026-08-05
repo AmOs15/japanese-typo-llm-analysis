@@ -13,7 +13,9 @@ app = typer.Typer(
     name="jp-typo", help="Japanese typo LLM analysis toolkit", invoke_without_command=True
 )
 config_app = typer.Typer(help="Configuration management commands")
+data_app = typer.Typer(help="Dataset management commands")
 app.add_typer(config_app, name="config")
+app.add_typer(data_app, name="data")
 console = Console()
 
 
@@ -91,4 +93,45 @@ def validate(
     table.add_column("Value")
     for key, value in cfg.items():
         table.add_row(str(key), str(value))
+    console.print(table)
+
+
+@data_app.command()
+def inspect(
+    path: Annotated[Path, typer.Argument(help="Path to JSON or Parquet file")],
+    limit: Annotated[int, typer.Option("--limit", help="Number of examples to show")] = 5,
+) -> None:
+    """Inspect dataset examples from a JSON or Parquet file."""
+    from jp_typo_llm.datasets.jcommonsenseqa import load_from_json
+    from jp_typo_llm.schemas.examples import ExampleRecord
+    from jp_typo_llm.storage.parquet import load_records
+
+    if not path.exists():
+        console.print(f"[red]Error:[/red] {path} not found")
+        raise typer.Exit(code=1)
+
+    if path.suffix == ".parquet":
+        records = load_records(path, ExampleRecord)[:limit]
+    else:
+        records = load_from_json(path, limit=limit)
+
+    table = Table(title=f"Dataset examples ({len(records)} shown)")
+    table.add_column("#", style="dim")
+    table.add_column("ID", style="bold", max_width=14)
+    table.add_column("Dataset")
+    table.add_column("Question", max_width=40)
+    table.add_column("Answer", max_width=30)
+    table.add_column("Choices", max_width=50)
+
+    for i, rec in enumerate(records):
+        choices_str = " / ".join(rec.choices) if rec.choices else "-"
+        table.add_row(
+            str(i),
+            rec.example_id[:12],
+            rec.dataset,
+            rec.question,
+            rec.answer_text or "-",
+            choices_str,
+        )
+
     console.print(table)
